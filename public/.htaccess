@@ -1,0 +1,9 @@
+﻿# Cache de recursos estaticos
+<FilesMatch "\.(ico|pdf|flv|jpg|jpeg|png|gif|svg|js|css|swf)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+
+# HTML sin cache agresiva
+<FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache"
+</FilesMatch>

@@ -24,7 +24,7 @@ const ClientPanel = () => {
   return (
     <Box sx={{ maxWidth: 1000, mx: "auto", py: 4, px: 2 }}>
       <Typography variant="h5" sx={{ mb: 4, color: "#f73737", fontWeight: 700 }}>
-        🛒 Catálogo de Helados
+        Catalogo de Helados
       </Typography>
       <Grid container spacing={3} sx={{ mb: 5 }}>
         {iceCreams.map((ice) => (
@@ -63,10 +63,10 @@ const ClientPanel = () => {
       </Grid>
       <Divider sx={{ mb: 4 }} />
       <Paper elevation={3} sx={{ p: 4, borderRadius: 2 }}>
-        <Typography variant="h6" sx={{ mb: 3 }}>📋 Mis Pedidos</Typography>
+        <Typography variant="h6" sx={{ mb: 3 }}>Mis Pedidos</Typography>
         {orders.length === 0 ? (
           <Typography variant="body2" color="text.secondary">
-            No has agregado helados a tu pedido aún. ¡Empieza a comprar! 🍧
+            No has agregado helados a tu pedido aun. Empieza a comprar!
           </Typography>
         ) : (
           <>

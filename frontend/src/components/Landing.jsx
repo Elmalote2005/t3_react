@@ -1,5 +1,5 @@
 ﻿import { useState, useRef, useEffect } from "react";
-import { Box, Typography, Button, Container, Grid, Paper, Divider, Card, CardContent } from "@mui/material";
+import { Box, Typography, Button, Container, Grid, Paper, Card, CardContent } from "@mui/material";
 import { useAuth } from "../../context/AuthContext";
 import AppBarComponent from "./AppBar";
 import Login from "./Login";
@@ -20,7 +20,7 @@ const LazyImage = ({ src, alt, size = 160 }) => {
           observer.unobserve(entry.target);
         }
       });
-    }, { rootMargin: "300px" });
+    }, { rootMargin: "200px" });
 
     if (imgRef.current) observer.observe(imgRef.current);
     return () => observer.disconnect();
@@ -48,12 +48,13 @@ const LazyImage = ({ src, alt, size = 160 }) => {
           alt={alt}
           onLoad={() => setIsLoaded(true)}
           loading="lazy"
+          decoding="async"
           sx={{
             width: "100%",
             height: "100%",
             objectFit: "cover",
             opacity: isLoaded ? 1 : 0,
-            transition: "opacity 0.4s ease-in-out"
+            transition: "opacity 0.3s ease-in-out"
           }}
         />
       )}
@@ -66,11 +67,13 @@ const Landing = () => {
   const [showLogin, setShowLogin] = useState(false);
 
   const saboresDestacados = [
-    { nombre: "Fresa Natural", descripcion: "Fresas frescas, dulzura natural.", imagen: "/heladoFresa.jpg", precio: "$3.800" },
-    { nombre: "Crema de Mora", descripcion: "Mora antioqueña, sabor intenso.", imagen: "/heladoMora.png", precio: "$4.000" },
-    { nombre: "Multicolor", descripcion: "Mezcla de sabores frutales.", imagen: "/heladoMulticolor.png", precio: "$3.500" },
-    { nombre: "Chocolate", descripcion: "Chocolate cremoso e intenso.", imagen: "/heladoChocolate.jfif", precio: "$4.200" },
-    { nombre: "Chicle", descripcion: "Sabor fresco y divertido.", imagen: "/heladoChicle.png", precio: "$3.700" }
+    { nombre: "Fresa Natural", descripcion: "Fresas frescas, dulzura natural.", imagen: "/heladoFresa.webp", precio: "$3.800" },
+    { nombre: "Crema de Mora", descripcion: "Mora antioquena, sabor intenso.", imagen: "/heladoMora.webp", precio: "$4.000" },
+    { nombre: "Multicolor", descripcion: "Mezcla de sabores frutales.", imagen: "/heladoMulticolor.webp", precio: "$3.500" },
+    { nombre: "Chocolate", descripcion: "Chocolate cremoso e intenso.", imagen: "/heladoChocolate.webp", precio: "$4.200" },
+    { nombre: "Chicle", descripcion: "Sabor fresco y divertido.", imagen: "/heladoChicle.webp", precio: "$3.700" },
+    { nombre: "Paleta", descripcion: "Refrescante y deliciosa.", imagen: "/paleta.webp", precio: "$2.900" },
+    { nombre: "Choco Cono", descripcion: "Crujiente por fuera, cremoso por dentro.", imagen: "/chococono.webp", precio: "$3.200" }
   ];
 
   return (
@@ -81,17 +84,20 @@ const Landing = () => {
           <>
             {!showLogin ? (
               <>
-                <Box sx={{ minHeight: "80vh", display: "flex", alignItems: "center", justifyContent: "center", bgcolor: "#fff", pt: 4, pb: 6 }}>
+                <Box 
+                  component="section"
+                  sx={{ minHeight: "80vh", display: "flex", alignItems: "center", justifyContent: "center", bgcolor: "#fff", pt: 4, pb: 6 }}
+                >
                   <Container maxWidth="sm" sx={{ textAlign: "center" }}>
                     <Box
                       component="img"
-                      src="/heladoFondo.jpg"
-                      alt="El Paraiso Frio — Helados artesanales en Medellin"
+                      src="/heladoFondo.webp"
+                      alt="El Paraiso Frio - Helados artesanales en Medellin"
                       loading="eager"
                       decoding="sync"
+                      width={260}
+                      height={260}
                       sx={{
-                        width: 260,
-                        height: 260,
                         borderRadius: "50%",
                         objectFit: "cover",
                         border: "4px solid #f73737",
@@ -102,8 +108,8 @@ const Landing = () => {
                     <Typography variant="h3" component="h1" sx={{ fontWeight: 700, mb: 2, color: "#d62c2c", fontSize: { xs: "2rem", md: "2.5rem" } }}>
                       El Paraiso Frio
                     </Typography>
-                    <Typography variant="h6" sx={{ mb: 3, color: "#666", fontWeight: 400 }}>
-                      Helados artesanales — Medellin
+                    <Typography variant="h6" component="p" sx={{ mb: 3, color: "#666", fontWeight: 400 }}>
+                      Helados artesanales - Medellin
                     </Typography>
                     <Typography variant="body1" sx={{ mb: 4, color: "#777", maxWidth: "420px", mx: "auto", lineHeight: 1.6 }}>
                       Hechos con frutas frescas y recetas familiares. Descubre tus sabores favoritos.
@@ -127,7 +133,7 @@ const Landing = () => {
                   </Container>
                 </Box>
 
-                <Box sx={{ bgcolor: "#fef5f5", py: 8 }}>
+                <Box component="section" sx={{ bgcolor: "#fef5f5", py: 8 }}>
                   <Container maxWidth="lg">
                     <Box sx={{ textAlign: "center", mb: 6 }}>
                       <Typography variant="h5" component="h2" sx={{ color: "#f73737", fontWeight: 700, mb: 1 }}>
@@ -145,7 +151,7 @@ const Landing = () => {
                               <LazyImage src={sabor.imagen} alt={`Helado de ${sabor.nombre}`} size={140} />
                             </Box>
                             <CardContent sx={{ textAlign: "center", pb: 2 }}>
-                              <Typography variant="subtitle1" sx={{ fontWeight: 600, color: "#f73737" }}>
+                              <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600, color: "#f73737" }}>
                                 {sabor.nombre}
                               </Typography>
                               <Typography variant="body2" color="text.secondary" sx={{ fontSize: "0.85rem", mb: 1 }}>
@@ -162,45 +168,47 @@ const Landing = () => {
                   </Container>
                 </Box>
 
-                <Container maxWidth="lg" sx={{ py: 8 }}>
-                  <Box sx={{ textAlign: "center", mb: 5 }}>
-                    <Typography variant="h5" component="h2" sx={{ color: "#f73737", fontWeight: 700, mb: 1 }}>
-                      Por que elegirnos?
-                    </Typography>
-                  </Box>
-                  <Grid container spacing={3}>
-                    <Grid item xs={12} md={4}>
-                      <Paper elevation={0} sx={{ p: 3, borderRadius: 3, border: "1px solid #fce4e4", height: "100%" }}>
-                        <Typography variant="subtitle1" sx={{ color: "#f73737", fontWeight: 600, mb: 1 }}>🌿 Naturales</Typography>
-                        <Typography variant="body2" color="text.secondary">Solo frutas frescas y ingredientes locales.</Typography>
-                      </Paper>
+                <Box component="section">
+                  <Container maxWidth="lg" sx={{ py: 8 }}>
+                    <Box sx={{ textAlign: "center", mb: 5 }}>
+                      <Typography variant="h5" component="h2" sx={{ color: "#f73737", fontWeight: 700, mb: 1 }}>
+                        Por que elegirnos?
+                      </Typography>
+                    </Box>
+                    <Grid container spacing={3}>
+                      <Grid item xs={12} md={4}>
+                        <Paper elevation={0} sx={{ p: 3, borderRadius: 3, border: "1px solid #fce4e4", height: "100%" }}>
+                          <Typography variant="subtitle1" component="h3" sx={{ color: "#f73737", fontWeight: 600, mb: 1 }}>Naturales</Typography>
+                          <Typography variant="body2" color="text.secondary">Solo frutas frescas y ingredientes locales.</Typography>
+                        </Paper>
+                      </Grid>
+                      <Grid item xs={12} md={4}>
+                        <Paper elevation={0} sx={{ p: 3, borderRadius: 3, border: "1px solid #fce4e4", height: "100%" }}>
+                          <Typography variant="subtitle1" component="h3" sx={{ color: "#f73737", fontWeight: 600, mb: 1 }}>Hecho a mano</Typography>
+                          <Typography variant="body2" color="text.secondary">Elaborados con dedicacion cada dia.</Typography>
+                        </Paper>
+                      </Grid>
+                      <Grid item xs={12} md={4}>
+                        <Paper elevation={0} sx={{ p: 3, borderRadius: 3, border: "1px solid #fce4e4", height: "100%" }}>
+                          <Typography variant="subtitle1" component="h3" sx={{ color: "#f73737", fontWeight: 600, mb: 1 }}>Siempre fresco</Typography>
+                          <Typography variant="body2" color="text.secondary">Produccion diaria en cantidades pequeñas.</Typography>
+                        </Paper>
+                      </Grid>
                     </Grid>
-                    <Grid item xs={12} md={4}>
-                      <Paper elevation={0} sx={{ p: 3, borderRadius: 3, border: "1px solid #fce4e4", height: "100%" }}>
-                        <Typography variant="subtitle1" sx={{ color: "#f73737", fontWeight: 600, mb: 1 }}>❤️ Hecho a mano</Typography>
-                        <Typography variant="body2" color="text.secondary">Elaborados con dedicacion cada dia.</Typography>
-                      </Paper>
-                    </Grid>
-                    <Grid item xs={12} md={4}>
-                      <Paper elevation={0} sx={{ p: 3, borderRadius: 3, border: "1px solid #fce4e4", height: "100%" }}>
-                        <Typography variant="subtitle1" sx={{ color: "#f73737", fontWeight: 600, mb: 1 }}>✨ Siempre fresco</Typography>
-                        <Typography variant="body2" color="text.secondary">Produccion diaria en cantidades pequenas.</Typography>
-                      </Paper>
-                    </Grid>
-                  </Grid>
-                </Container>
+                  </Container>
+                </Box>
 
-                <Box sx={{ bgcolor: "#fef5f5", py: 6 }}>
+                <Box component="section" sx={{ bgcolor: "#fef5f5", py: 6 }}>
                   <Container maxWidth="sm" sx={{ textAlign: "center" }}>
-                    <Typography variant="subtitle1" sx={{ color: "#f73737", fontWeight: 600, mb: 1 }}>Visitanos</Typography>
-                    <Typography variant="body2" color="text.secondary">Calle Principal #123, Centro — Medellin</Typography>
-                    <Typography variant="body2" color="text.secondary">Lunes a Viernes: 9:00 a.m. — 8:00 p.m.</Typography>
+                    <Typography variant="subtitle1" component="h3" sx={{ color: "#f73737", fontWeight: 600, mb: 1 }}>Visitanos</Typography>
+                    <Typography variant="body2" color="text.secondary">Calle Principal #123, Centro - Medellin</Typography>
+                    <Typography variant="body2" color="text.secondary">Lunes a Viernes: 9:00 a.m. - 8:00 p.m.</Typography>
                   </Container>
                 </Box>
               </>
             ) : (
               <Container maxWidth="xs" sx={{ py: 8 }}>
-                <Button onClick={() => setShowLogin(false)} sx={{ mb: 2, color: "#f73737" }}>← Volver</Button>
+                <Button onClick={() => setShowLogin(false)} sx={{ mb: 2, color: "#f73737" }}>Volver</Button>
                 <Login />
               </Container>
             )}

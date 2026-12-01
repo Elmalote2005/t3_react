@@ -23,7 +23,7 @@ const AdminPanel = () => {
   return (
     <Box sx={{ maxWidth: 1000, mx: "auto", py: 4, px: 2 }}>
       <Typography variant="h5" sx={{ mb: 4, color: "#f73737", fontWeight: 700 }}>
-        🔧 Panel de Administración
+        Panel de Administracion
       </Typography>
       <Paper elevation={3} sx={{ p: 4, mb: 5, borderRadius: 2 }}>
         <Typography variant="h6" sx={{ mb: 3 }}>Agregar Nuevo Helado</Typography>

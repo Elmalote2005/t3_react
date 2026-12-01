@@ -1,16 +1,16 @@
 ﻿import { Box, Typography, Container, Grid, Card, CardContent } from "@mui/material";
-import OptimizedImage from "../components/OptimizedImage";
+import OptimizedImage from "../shared/components/OptimizedImage";
 
 const Sabores = () => {
   const sabores = [
-    { id: 1, nombre: "Paleta Especial", descripcion: "Deliciosa paleta artesanal de frutas frescas.", precio: "$3.500", imagen: "/images/paleta.webp", alt: "Paleta helada artesanal" }
+    { id: 1, nombre: "Paleta Especial", descripcion: "Deliciosa paleta artesanal de frutas frescas.", precio: "$3.500", imagen: "/paleta.webp", alt: "Paleta helada artesanal" }
   ];
 
   return (
     <Container maxWidth="lg" sx={{ py: { xs: 4, md: 8 } }}>
       <Box sx={{ textAlign: "center", mb: 6 }}>
         <Typography variant="h4" component="h1" sx={{ color: "#d62c2c", fontWeight: 700, mb: 2 }}>
-          🍦 Nuestros Sabores
+          Nuestros Sabores
         </Typography>
         <Typography variant="body1" color="text.secondary">
           Elaborados diariamente con ingredientes frescos

@@ -1,0 +1,17 @@
+﻿# Dependencias
+node_modules/
+
+# Builds
+dist/
+
+# Entorno
+.env
+.env.local
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log
+vercel-debug.log

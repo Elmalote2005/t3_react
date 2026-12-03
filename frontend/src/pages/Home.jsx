@@ -2,7 +2,6 @@
 import { useNavigate } from "react-router-dom";
 import OptimizedImage from "../components/OptimizedImage";
 import AppBarComponent from "../components/AppBar";
-import Footer from "../components/Footer";
 
 const Home = () => {
   const navigate = useNavigate();
@@ -45,7 +44,6 @@ const Home = () => {
           </Box>
         </Box>
       </Container>
-      <Footer />
     </Box>
   );
 };

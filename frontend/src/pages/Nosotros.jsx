@@ -1,6 +1,5 @@
 ﻿import { Box, Typography, Container, Grid, Paper } from "@mui/material";
 import AppBarComponent from "../components/AppBar";
-import Footer from "../components/Footer";
 
 const Nosotros = () => {
   return (
@@ -34,7 +33,6 @@ const Nosotros = () => {
           </Grid>
         </Grid>
       </Container>
-      <Footer />
     </Box>
   );
 };

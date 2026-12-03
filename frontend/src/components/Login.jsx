@@ -11,13 +11,11 @@ const Login = () => {
   const [passwordError, setPasswordError] = useState("");
   const { login } = useAuth();
 
-  // Validar formato de correo
   const validarEmail = (correo) => {
     const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return regex.test(correo);
   };
 
-  // Validar contraseña
   const validarPassword = (pass) => {
     return pass.length >= 6;
   };
@@ -28,35 +26,29 @@ const Login = () => {
     setEmailError("");
     setPasswordError("");
 
-    // Quitar espacios innecesarios
     const emailLimpio = email.trim();
     const passwordLimpia = password.trim();
 
-    // Validar rol
     if (!role) {
       setError("Por favor selecciona tu rol");
       return;
     }
 
-    // Validar campos vacios
     if (!emailLimpio || !passwordLimpia) {
       setError("Por favor completa todos los campos");
       return;
     }
 
-    // Validar formato de correo
     if (!validarEmail(emailLimpio)) {
       setEmailError("Por favor ingresa un correo valido (ej: nombre@correo.com)");
       return;
     }
 
-    // Validar longitud de contraseña
     if (!validarPassword(passwordLimpia)) {
       setPasswordError("La contraseña debe tener al menos 6 caracteres");
       return;
     }
 
-    // Intentar iniciar sesion
     const exito = login(emailLimpio, passwordLimpia, role);
     if (!exito) {
       setError("Correo, contraseña o rol incorrectos");

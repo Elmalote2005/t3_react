@@ -4,7 +4,6 @@ import { useAuth } from "../context/AuthContext";
 import Login from "./Login";
 import AdminPanel from "./AdminPanel";
 import ClientPanel from "./ClientPanel";
-import Footer from "./Footer";
 
 const LazyImage = ({ src, alt, size = 160 }) => {
   const imgRef = useRef(null);
@@ -217,7 +216,6 @@ const Landing = () => {
           <ClientPanel />
         )}
       </Box>
-      <Footer />
     </Box>
   );
 };

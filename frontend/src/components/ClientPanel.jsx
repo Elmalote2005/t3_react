@@ -26,42 +26,51 @@ const ClientPanel = () => {
       <Typography variant="h5" sx={{ mb: 4, color: "#f73737", fontWeight: 700 }}>
         Catalogo de Helados
       </Typography>
-      <Grid container spacing={3} sx={{ mb: 5 }}>
-        {iceCreams.map((ice) => (
-          <Grid item xs={12} sm={6} md={4} key={ice.id}>
-            <Card sx={{ borderRadius: 2, height: "100%" }}>
-              <CardContent>
-                <Typography variant="h6" sx={{ fontWeight: 600 }}>{ice.name}</Typography>
-                <Typography variant="body1" sx={{ color: "#f73737", fontWeight: 700, mb: 1 }}>
-                  ${ice.price.toLocaleString()}
-                </Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                  Disponibles: {ice.quantity}
-                </Typography>
-                <TextField
-                  label="Cantidad"
-                  type="number"
-                  size="small"
-                  inputProps={{ min: 1, max: ice.quantity }}
-                  value={quantities[ice.id] || 1}
-                  onChange={(e) => handleQuantityChange(ice.id, e.target.value)}
-                  sx={{ width: 80, mr: 2 }}
-                />
-                <Button
-                  variant="contained"
-                  size="small"
-                  sx={{ bgcolor: "#f73737", "&:hover": { bgcolor: "#d62c2c" } }}
-                  onClick={() => handleAddToCart(ice)}
-                  disabled={ice.quantity === 0}
-                >
-                  Agregar
-                </Button>
-              </CardContent>
-            </Card>
-          </Grid>
-        ))}
-      </Grid>
+
+      {iceCreams.length === 0 ? (
+        <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center", py: 4 }}>
+          No hay helados disponibles en este momento.
+        </Typography>
+      ) : (
+        <Grid container spacing={3} sx={{ mb: 5 }}>
+          {iceCreams.map((ice) => (
+            <Grid item xs={12} sm={6} md={4} key={ice.id}>
+              <Card sx={{ borderRadius: 2, height: "100%" }}>
+                <CardContent>
+                  <Typography variant="h6" sx={{ fontWeight: 600 }}>{ice.name}</Typography>
+                  <Typography variant="body1" sx={{ color: "#f73737", fontWeight: 700, mb: 1 }}>
+                    ${ice.price.toLocaleString()}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                    Disponibles: {ice.quantity}
+                  </Typography>
+                  <TextField
+                    label="Cantidad"
+                    type="number"
+                    size="small"
+                    inputProps={{ min: 1, max: ice.quantity }}
+                    value={quantities[ice.id] || 1}
+                    onChange={(e) => handleQuantityChange(ice.id, e.target.value)}
+                    sx={{ width: 80, mr: 2 }}
+                  />
+                  <Button
+                    variant="contained"
+                    size="small"
+                    sx={{ bgcolor: "#f73737", "&:hover": { bgcolor: "#d62c2c" } }}
+                    onClick={() => handleAddToCart(ice)}
+                    disabled={ice.quantity === 0}
+                  >
+                    Agregar
+                  </Button>
+                </CardContent>
+              </Card>
+            </Grid>
+          ))}
+        </Grid>
+      )}
+
       <Divider sx={{ mb: 4 }} />
+
       <Paper elevation={3} sx={{ p: 4, borderRadius: 2 }}>
         <Typography variant="h6" sx={{ mb: 3 }}>Mis Pedidos</Typography>
         {orders.length === 0 ? (

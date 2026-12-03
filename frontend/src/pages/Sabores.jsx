@@ -3,7 +3,13 @@ import OptimizedImage from "../components/OptimizedImage";
 
 const Sabores = () => {
   const sabores = [
-    { id: 1, nombre: "Paleta Especial", descripcion: "Deliciosa paleta artesanal de frutas frescas.", precio: "$3.500", imagen: "/paleta.webp", alt: "Paleta helada artesanal" }
+    { id: 1, nombre: "Fresa Natural", descripcion: "Fresas frescas, dulzura natural.", precio: "$3.800", imagen: "/heladoFresa.webp", alt: "Helado de fresa" },
+    { id: 2, nombre: "Crema de Mora", descripcion: "Mora antioquena, sabor intenso.", precio: "$4.000", imagen: "/heladoMora.webp", alt: "Helado de mora" },
+    { id: 3, nombre: "Multicolor", descripcion: "Mezcla de sabores frutales.", precio: "$3.500", imagen: "/heladoMulticolor.webp", alt: "Helado multicolor" },
+    { id: 4, nombre: "Chocolate", descripcion: "Chocolate cremoso e intenso.", precio: "$4.200", imagen: "/heladoChocolate.webp", alt: "Helado de chocolate" },
+    { id: 5, nombre: "Chicle", descripcion: "Sabor fresco y divertido.", precio: "$3.700", imagen: "/heladoChicle.webp", alt: "Helado de chicle" },
+    { id: 6, nombre: "Paleta Especial", descripcion: "Deliciosa paleta artesanal de frutas frescas.", precio: "$3.500", imagen: "/paleta.webp", alt: "Paleta helada artesanal" },
+    { id: 7, nombre: "Choco Cono", descripcion: "Crujiente por fuera, cremoso por dentro.", precio: "$3.200", imagen: "/chococono.webp", alt: "Choco cono" }
   ];
 
   return (

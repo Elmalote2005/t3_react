@@ -1,7 +1,6 @@
 ﻿import { useState, useRef, useEffect } from "react";
 import { Box, Typography, Button, Container, Grid, Paper, Card, CardContent } from "@mui/material";
 import { useAuth } from "../context/AuthContext";
-import AppBarComponent from "./AppBar";
 import Login from "./Login";
 import AdminPanel from "./AdminPanel";
 import ClientPanel from "./ClientPanel";
@@ -67,18 +66,17 @@ const Landing = () => {
   const [showLogin, setShowLogin] = useState(false);
 
   const saboresDestacados = [
-    { nombre: "Fresa Natural", descripcion: "Fresas frescas, dulzura natural.", imagen: "/images/heladoFresa.webp", precio: "$3.800" },
-    { nombre: "Crema de Mora", descripcion: "Mora antioquena, sabor intenso.", imagen: "/images/heladoMora.webp", precio: "$4.000" },
-    { nombre: "Multicolor", descripcion: "Mezcla de sabores frutales.", imagen: "/images/heladoMulticolor.webp", precio: "$3.500" },
-    { nombre: "Chocolate", descripcion: "Chocolate cremoso e intenso.", imagen: "/images/heladoChocolate.webp", precio: "$4.200" },
-    { nombre: "Chicle", descripcion: "Sabor fresco y divertido.", imagen: "/images/heladoChicle.webp", precio: "$3.700" },
-    { nombre: "Paleta", descripcion: "Refrescante y deliciosa.", imagen: "/images/paleta.webp", precio: "$2.900" },
-    { nombre: "Choco Cono", descripcion: "Crujiente por fuera, cremoso por dentro.", imagen: "/images/chococono.webp", precio: "$3.200" }
+    { nombre: "Fresa Natural", descripcion: "Fresas frescas, dulzura natural.", imagen: "/heladoFresa.webp", precio: "$3.800" },
+    { nombre: "Crema de Mora", descripcion: "Mora antioquena, sabor intenso.", imagen: "/heladoMora.webp", precio: "$4.000" },
+    { nombre: "Multicolor", descripcion: "Mezcla de sabores frutales.", imagen: "/heladoMulticolor.webp", precio: "$3.500" },
+    { nombre: "Chocolate", descripcion: "Chocolate cremoso e intenso.", imagen: "/heladoChocolate.webp", precio: "$4.200" },
+    { nombre: "Chicle", descripcion: "Sabor fresco y divertido.", imagen: "/heladoChicle.webp", precio: "$3.700" },
+    { nombre: "Paleta", descripcion: "Refrescante y deliciosa.", imagen: "/paleta.webp", precio: "$2.900" },
+    { nombre: "Choco Cono", descripcion: "Crujiente por fuera, cremoso por dentro.", imagen: "/chococono.webp", precio: "$3.200" }
   ];
 
   return (
     <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh", bgcolor: "#fff" }}>
-      <AppBarComponent />
       <Box component="main" sx={{ flexGrow: 1 }}>
         {!isLoggedIn ? (
           <>
@@ -91,7 +89,7 @@ const Landing = () => {
                   <Container maxWidth="sm" sx={{ textAlign: "center" }}>
                     <Box
                       component="img"
-                      src="/images/heladoFondo.webp"
+                      src="/heladoFondo.webp"
                       alt="El Paraiso Frio - Helados artesanales en Medellin"
                       loading="eager"
                       decoding="sync"
@@ -179,7 +177,7 @@ const Landing = () => {
                       <Grid item xs={12} md={4}>
                         <Paper elevation={0} sx={{ p: 3, borderRadius: 3, border: "1px solid #fce4e4", height: "100%" }}>
                           <Typography variant="subtitle1" component="h3" sx={{ color: "#f73737", fontWeight: 600, mb: 1 }}>Naturales</Typography>
-                          <Typography variant="body2" color="text.secondary">Solo frutas frescas y ingredientes locales.</Typography>
+                          <Typography variant="body2" color="text.secondary">Solo frutas frescas e ingredientes locales.</Typography>
                         </Paper>
                       </Grid>
                       <Grid item xs={12} md={4}>

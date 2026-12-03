@@ -13,7 +13,7 @@ const Home = () => {
       <Container component="main" maxWidth="md" sx={{ py: 6, flexGrow: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
         <Box sx={{ textAlign: "center", width: "100%" }}>
           <OptimizedImage
-            src="/images/heladoRosa.webp"
+            src="/heladoRosa.webp"
             alt="El Paraiso Frio - Helados artesanales en Medellin"
             width={280}
             height={280}

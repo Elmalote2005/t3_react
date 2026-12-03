@@ -3,7 +3,7 @@ import OptimizedImage from "../components/OptimizedImage";
 
 const Sabores = () => {
   const sabores = [
-    { id: 1, nombre: "Paleta Especial", descripcion: "Deliciosa paleta artesanal de frutas frescas.", precio: "$3.500", imagen: "/images/paleta.webp", alt: "Paleta helada artesanal" }
+    { id: 1, nombre: "Paleta Especial", descripcion: "Deliciosa paleta artesanal de frutas frescas.", precio: "$3.500", imagen: "/paleta.webp", alt: "Paleta helada artesanal" }
   ];
 
   return (

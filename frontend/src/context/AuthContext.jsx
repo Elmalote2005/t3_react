@@ -21,7 +21,7 @@ export const AuthProvider = ({ children }) => {
   const login = (email, password, role) => {
     // Validar que todos los datos lleguen
     if (!email || !password || !role) {
-      return { exito: false, mensaje: "Faltan datos para iniciar sesion" };
+      return false;
     }
 
     // Verificar credenciales segun el rol seleccionado
@@ -32,11 +32,11 @@ export const AuthProvider = ({ children }) => {
     ) {
       setUser({ email, role });
       setIsLoggedIn(true);
-      return { exito: true, mensaje: "Bienvenido!" };
+      return true;
     }
 
     // Si no coinciden
-    return { exito: false, mensaje: "Correo o contraseña incorrectos" };
+    return false;
   };
 
   const logout = () => {

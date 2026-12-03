@@ -1,8 +1,8 @@
 ﻿import { Box, Typography, Button, Container } from "@mui/material";
 import { useNavigate } from "react-router-dom";
-import OptimizedImage from "../shared/components/OptimizedImage";
-import AppBarComponent from "../shared/components/AppBar";
-import Footer from "../shared/components/Footer";
+import OptimizedImage from "../components/OptimizedImage";
+import AppBarComponent from "../components/AppBar";
+import Footer from "../components/Footer";
 
 const Home = () => {
   const navigate = useNavigate();
@@ -13,7 +13,7 @@ const Home = () => {
       <Container component="main" maxWidth="md" sx={{ py: 6, flexGrow: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
         <Box sx={{ textAlign: "center", width: "100%" }}>
           <OptimizedImage
-            src="/heladoRosa.webp"
+            src="/images/heladoRosa.webp"
             alt="El Paraiso Frio - Helados artesanales en Medellin"
             width={280}
             height={280}

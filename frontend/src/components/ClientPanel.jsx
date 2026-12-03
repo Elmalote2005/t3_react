@@ -1,5 +1,5 @@
 ﻿import { useState } from "react";
-import { useIceCream } from "../../context/IceCreamContext";
+import { useIceCream } from "../context/IceCreamContext";
 import { Box, Typography, Grid, Card, CardContent, Button, TextField, Divider, Paper, IconButton } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
 

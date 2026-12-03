@@ -1,5 +1,5 @@
 ﻿import { useState } from "react";
-import { useIceCream } from "../../context/IceCreamContext";
+import { useIceCream } from "../context/IceCreamContext";
 import { Box, Typography, TextField, Button, Paper, Grid, Card, CardContent, Divider } from "@mui/material";
 
 const AdminPanel = () => {

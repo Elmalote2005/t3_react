@@ -1,6 +1,6 @@
 ﻿import { useState, useRef, useEffect } from "react";
 import { Box, Typography, Button, Container, Grid, Paper, Card, CardContent } from "@mui/material";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../context/AuthContext";
 import AppBarComponent from "./AppBar";
 import Login from "./Login";
 import AdminPanel from "./AdminPanel";
@@ -67,13 +67,13 @@ const Landing = () => {
   const [showLogin, setShowLogin] = useState(false);
 
   const saboresDestacados = [
-    { nombre: "Fresa Natural", descripcion: "Fresas frescas, dulzura natural.", imagen: "/heladoFresa.webp", precio: "$3.800" },
-    { nombre: "Crema de Mora", descripcion: "Mora antioquena, sabor intenso.", imagen: "/heladoMora.webp", precio: "$4.000" },
-    { nombre: "Multicolor", descripcion: "Mezcla de sabores frutales.", imagen: "/heladoMulticolor.webp", precio: "$3.500" },
-    { nombre: "Chocolate", descripcion: "Chocolate cremoso e intenso.", imagen: "/heladoChocolate.webp", precio: "$4.200" },
-    { nombre: "Chicle", descripcion: "Sabor fresco y divertido.", imagen: "/heladoChicle.webp", precio: "$3.700" },
-    { nombre: "Paleta", descripcion: "Refrescante y deliciosa.", imagen: "/paleta.webp", precio: "$2.900" },
-    { nombre: "Choco Cono", descripcion: "Crujiente por fuera, cremoso por dentro.", imagen: "/chococono.webp", precio: "$3.200" }
+    { nombre: "Fresa Natural", descripcion: "Fresas frescas, dulzura natural.", imagen: "/images/heladoFresa.webp", precio: "$3.800" },
+    { nombre: "Crema de Mora", descripcion: "Mora antioquena, sabor intenso.", imagen: "/images/heladoMora.webp", precio: "$4.000" },
+    { nombre: "Multicolor", descripcion: "Mezcla de sabores frutales.", imagen: "/images/heladoMulticolor.webp", precio: "$3.500" },
+    { nombre: "Chocolate", descripcion: "Chocolate cremoso e intenso.", imagen: "/images/heladoChocolate.webp", precio: "$4.200" },
+    { nombre: "Chicle", descripcion: "Sabor fresco y divertido.", imagen: "/images/heladoChicle.webp", precio: "$3.700" },
+    { nombre: "Paleta", descripcion: "Refrescante y deliciosa.", imagen: "/images/paleta.webp", precio: "$2.900" },
+    { nombre: "Choco Cono", descripcion: "Crujiente por fuera, cremoso por dentro.", imagen: "/images/chococono.webp", precio: "$3.200" }
   ];
 
   return (
@@ -91,7 +91,7 @@ const Landing = () => {
                   <Container maxWidth="sm" sx={{ textAlign: "center" }}>
                     <Box
                       component="img"
-                      src="/heladoFondo.webp"
+                      src="/images/heladoFondo.webp"
                       alt="El Paraiso Frio - Helados artesanales en Medellin"
                       loading="eager"
                       decoding="sync"

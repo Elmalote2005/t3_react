@@ -1,5 +1,5 @@
 ﻿import { useState } from "react";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../context/AuthContext";
 import { Box, Typography, FormControl, FormLabel, RadioGroup, FormControlLabel, Radio, Button, Paper, TextField, Divider } from "@mui/material";
 
 const Login = () => {
@@ -56,10 +56,10 @@ const Login = () => {
       return;
     }
 
-    // Intentar iniciar sesion — ahora recibe objeto con exito y mensaje
-    const resultado = login(emailLimpio, passwordLimpia, role);
-    if (!resultado.exito) {
-      setError(resultado.mensaje);
+    // Intentar iniciar sesion
+    const exito = login(emailLimpio, passwordLimpia, role);
+    if (!exito) {
+      setError("Correo, contraseña o rol incorrectos");
     }
   };
 

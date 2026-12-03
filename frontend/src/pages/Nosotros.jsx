@@ -1,6 +1,6 @@
 ﻿import { Box, Typography, Container, Grid, Paper } from "@mui/material";
-import AppBarComponent from "../shared/components/AppBar";
-import Footer from "../shared/components/Footer";
+import AppBarComponent from "../components/AppBar";
+import Footer from "../components/Footer";
 
 const Nosotros = () => {
   return (

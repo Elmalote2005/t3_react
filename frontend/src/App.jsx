@@ -1,7 +1,7 @@
 ﻿import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { IceCreamProvider } from './context/IceCreamContext';
-import Landing from './shared/components/Landing';
+import Landing from './components/Landing';
 import Sabores from './pages/Sabores';
 import Nosotros from './pages/Nosotros';
 import Home from './pages/Home';

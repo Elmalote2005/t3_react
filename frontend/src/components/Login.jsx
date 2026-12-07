@@ -5,6 +5,7 @@ import { Box, Typography, FormControl, FormLabel, RadioGroup, FormControlLabel, 
 const Login = () => {
   const [tab, setTab] = useState("login");
   const [role, setRole] = useState("");
+  const [registerRole, setRegisterRole] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [nombre, setNombre] = useState("");
@@ -71,6 +72,10 @@ const Login = () => {
       setError("Por favor ingresa tu nombre completo");
       return;
     }
+    if (!registerRole) {
+      setError("Por favor selecciona un rol");
+      return;
+    }
     if (!emailLimpio || !passwordLimpia || !confirmarPassword.trim()) {
       setError("Por favor completa todos los campos");
       return;
@@ -94,6 +99,7 @@ const Login = () => {
     setEmail("");
     setPassword("");
     setConfirmarPassword("");
+    setRegisterRole("");
   };
 
   return (
@@ -215,6 +221,13 @@ const Login = () => {
               onChange={(e) => setConfirmarPassword(e.target.value)}
               placeholder="Repite tu contrasena"
             />
+            <FormControl component="fieldset" sx={{ width: "100%", mt: 2, mb: 2 }}>
+              <FormLabel component="legend">Selecciona un rol</FormLabel>
+              <RadioGroup value={registerRole} onChange={(e) => setRegisterRole(e.target.value)}>
+                <FormControlLabel value="cliente" control={<Radio />} label="Cliente" />
+                <FormControlLabel value="admin" control={<Radio />} label="Administrador" />
+              </RadioGroup>
+            </FormControl>
 
             {error && (
               <Typography color="error" variant="body2" sx={{ mt: 2, mb: 1 }}>

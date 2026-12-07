@@ -1,11 +1,21 @@
 ﻿import { useState } from "react";
 import { useIceCream } from "../context/IceCreamContext";
+import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 import { Box, Typography, Grid, Card, CardContent, Button, TextField, Divider, Paper, IconButton } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
 
 const ClientPanel = () => {
   const { iceCreams, orders, addToOrder, removeOrderItem } = useIceCream();
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+  
   const [quantities, setQuantities] = useState({});
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
 
   const handleQuantityChange = (id, value) => {
     setQuantities({ ...quantities, [id]: Math.max(1, Number(value) || 1) });
@@ -23,9 +33,14 @@ const ClientPanel = () => {
 
   return (
     <Box sx={{ maxWidth: 1000, mx: "auto", py: 4, px: 2 }}>
-      <Typography variant="h5" sx={{ mb: 4, color: "#f73737", fontWeight: 700 }}>
-        Catalogo de Helados
-      </Typography>
+      <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 4 }}>
+        <Typography variant="h5" sx={{ color: "#f73737", fontWeight: 700 }}>
+          Catalogo de Helados
+        </Typography>
+        <Button variant="outlined" color="error" onClick={handleLogout}>
+          Cerrar Sesion
+        </Button>
+      </Box>
 
       {iceCreams.length === 0 ? (
         <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center", py: 4 }}>

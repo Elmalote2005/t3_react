@@ -8,8 +8,8 @@ import Landing from './components/Landing';
 import Sabores from './pages/Sabores';
 import Nosotros from './pages/Nosotros';
 import Home from './pages/Home';
-import AdminPanel from './pages/AdminPanel';
-import ClientPanel from './pages/ClientPanel';
+import AdminPanel from './components/AdminPanel';
+import ClientPanel from './components/ClientPanel';
 
 const ProtectedRoute = ({ children, allowedRole }) => {
   const { isLoggedIn, user } = useAuth();

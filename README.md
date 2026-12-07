@@ -1,75 +1,98 @@
-# 🧊 El Paraíso Frío — Helados Artesanales
+# El Paraiso Frio - Proyecto Heladeria Artesanal
 
-> 
-> **Proyecto Aplicación Web | ADSO**
-> Medellín, Colombia
+## Descripcion del Proyecto
 
----
+El Paraiso Frio es una aplicacion web desarrollada para la gestion y venta de helados artesanales. El sistema cuenta con dos tipos de usuarios: administradores y clientes, cada uno con funcionalidades especificas. La interfaz ha sido desarrollada utilizando Material UI para ofrecer una experiencia de usuario moderna y responsiva.
 
-## 📋 Descripción del Proyecto
+## Estructura del Proyecto
 
-**El Paraíso Frío** es una aplicación web desarrollada para representar y gestionar un emprendimiento de helados artesanales elaborados con ingredientes locales y recetas familiares. La plataforma ha sido construida íntegramente utilizando **Material UI** como sistema de diseño principal, garantizando una interfaz moderna, coherente y completamente responsiva.
+```
+frontend/
+├── src/
+│   ├── components/      # Componentes reutilizables
+│   │   ├── AdminPanel.jsx
+│   │   ├── AppBar.jsx
+│   │   ├── ClientPanel.jsx
+│   │   ├── Footer.jsx
+│   │   ├── Landing.jsx
+│   │   ├── Login.jsx
+│   │   └── OptimizedImage.jsx
+│   ├── context/         # Contextos de estado global
+│   │   ├── AuthContext.jsx
+│   │   └── IceCreamContext.jsx
+│   ├── pages/           # Paginas del sitio
+│   │   ├── Home.jsx
+│   │   ├── Nosotros.jsx
+│   │   └── Sabores.jsx
+│   ├── App.jsx          # Configuracion de rutas principal
+│   └── main.jsx         # Punto de entrada
+├── public/              # Archivos estaticos e imagenes
+├── index.html
+└── package.json
+```
 
-El proyecto permite a los visitantes conocer la propuesta de valor del negocio, explorar el catálogo de productos disponibles y acceder a funcionalidades diferenciadas mediante un sistema de autenticación con roles. Está conectado a una base de datos relacional alojada en la nube y desplegado de forma accesible en línea.
+## Tecnologias Utilizadas
 
----
+- **React 18** - Biblioteca principal de interfaz de usuario
+- **React Router** - Gestion de navegacion y rutas
+- **Material UI** - Componentes de interfaz y estilos
+- **Vite** - Herramienta de compilacion y desarrollo
+- **Neon PostgreSQL** - Base de datos en la nube (credenciales configuradas de forma segura en variables de entorno)
 
-## 📁 Estructura y Organización
+## Funcionalidades del Sistema
 
-El código fuente se organiza de manera modular para facilitar su mantenimiento y escalabilidad:
+### Usuarios y Acceso
 
-- **`src/components/`** — Elementos de interfaz reutilizables en toda la aplicación: barra de navegación, pie de página, página de inicio, formulario de inicio de sesión y paneles de usuario.
-- **`src/pages/`** — Páginas principales del sitio: presentación institucional, catálogo de sabores y sección sobre nosotros.
-- **`src/context/`** — Gestión del estado global de la aplicación: control de sesiones de usuario y administración de productos y pedidos.
-- **`public/`** — Recursos estáticos como imágenes optimizadas en formato WebP, accesibles directamente desde la raíz del sitio.
+- Dos roles de acceso: **Administrador** y **Cliente**
+- Inicio de sesion con validacion de credenciales
+- Formulario de registro de nuevos usuarios
+- Cierre de sesion
+- Rutas protegidas: solo se puede acceder al panel correspondiente tras iniciar sesion
 
----
+### Panel de Administracion
 
-## 🧱 Tecnologías y Diseño
+- Agregar nuevos sabores de helado con nombre, precio y cantidad disponible
+- Visualizar el inventario completo de productos
+- Ver el precio formateado y las existencias de cada producto
 
-Tabla
+### Panel de Cliente
 
-| Componente | Descripción |
-| --- | --- |
-| **React 18** | Estructura base de la interfaz de usuario |
-| **Material UI** | Sistema de diseño completo: componentes, estilos, tipografía y paleta de colores implementados exclusivamente desde esta librería |
-| **React Router** | Navegación y enrutamiento entre páginas sin recargar la aplicación |
-| **Vite** | Entorno de desarrollo y optimización del proyecto para producción |
-| **PostgreSQL (Neon)** | Almacenamiento persistente de información |
-| **Vercel** | Plataforma de publicación y alojamiento del sitio web |
+- Visualizar el catalogo de helados disponibles
+- Seleccionar cantidad de productos a comprar
+- Agregar productos al pedido
+- Eliminar elementos del pedido
+- Calcular el total de la compra automaticamente
+- Mostrar mensaje cuando no hay productos disponibles ni pedidos realizados
 
----
+### Paginas Publicas
 
-## ✨ Funcionalidades del Sistema
+- **Inicio / Landing** - Presentacion del negocio
+- **Sabores** - Catalogo de productos disponibles
+- **Sobre Nosotros** - Historia y mision del negocio
 
-- **Página de Inicio:** Presentación del negocio, productos destacados, razones para elegirnos e información de ubicación y horarios.
-- **Catálogo de Sabores:** Visualización completa de la oferta de productos con nombre, descripción y precio. Diseño en cuadrícula que se adapta a cualquier tamaño de pantalla.
-- **Sección Sobre Nosotros:** Historia, misión y valores del emprendimiento.
-- **Sistema de Autenticación:** Validación de credenciales con verificación de formato de correo electrónico, longitud mínima de contraseña y selección de rol. Mensajes claros ante errores de ingreso.
-- **Acceso por Roles:** Los usuarios se dirigen automáticamente al panel correspondiente según su perfil: administración o atención al cliente.
-- **Interfaz Unificada:** Todo el diseño visual, botones, tarjetas, formularios y tipografía siguen los estándares de Material UI, garantizando una experiencia uniforme y profesional.
-- **Optimización de Recursos:** Imágenes en formato WebP con carga diferida para mejorar la velocidad de navegación.
+## Datos de Prueba
 
----
+### Administrador
 
-## 📌 Funcionamiento General
+- **Correo:** `admin@elparaisofrio.com`
+- **Contrasena:** `admin123`
+- **Acceso:** Gestion de inventario y productos
 
-La aplicación se ejecuta en el navegador y se comunica con la base de datos para reflejar información actualizada. Al acceder, el usuario encuentra primero la página de presentación. Desde el menú de navegación puede recorrer las distintas secciones públicas. Si cuenta con credenciales, puede iniciar sesión para acceder a funciones exclusivas según su rol. El pie de página y la barra de navegación se mantienen visibles en todo el sitio.
+### Cliente
 
----
+- **Correo:** `cliente@elparaisofrio.com`
+- **Contrasena:** `cliente123`
+- **Acceso:** Realizar pedidos y ver catalogo
 
-## 🙏 Carta de Compromiso
+## Notas del Proyecto
 
-> 
-> Reconozco que entregué este proyecto con retraso y que durante el proceso cometí errores que afectaron la calidad y los tiempos de entrega. **Comprendo la gravedad de entregar el trabajo fuera del plazo establecido** y asumo la responsabilidad total de mis acciones.
-> 
-> 
-> Entiendo que el cumplimiento de los tiempos y la confianza que se deposita en mi trabajo son aspectos fundamentales en mi formación académica y profesional. Por ello, estoy completamente dispuesto a realizar las mejoras, correcciones o ajustes que sean necesarios, siguiendo al pie de la letra las instrucciones que me sean indicadas. Revisaré y fortaleceré cada aspecto del proyecto hasta alcanzar los estándares requeridos, y trabajaré con mayor compromiso y puntualidad en las próximas entregas.
-> 
-> 
-> Agradezco la orientación y la oportunidad de mejorar.
+- Las credenciales de acceso a la base de datos estan configuradas mediante variables de entorno y no se comparten en el repositorio por seguridad.
+- El sistema de registro actualmente muestra un mensaje de confirmacion. La integracion con la base de datos se implementara en proximas actualizaciones.
+- Las rutas protegidas redirigen automaticamente a la pagina de inicio si no se ha iniciado sesion o si se intenta acceder a una pagina de un rol diferente.
+- El proyecto ha sido desplegado en Vercel para su visualizacion en linea.
 
----
 
-**Última actualización:** 03 de diciembre de 2026
-**Desarrollado por:** Estudiante ADSO — Medellín, Colombia
+
+### Compromiso del Estudiante
+
+Reconozco que este proyecto fue entregado fuera del plazo establecido y que durante su desarrollo se presentaron errores que pude resolver con dedicacion y apoyo. Comprendo la importancia de cumplir con los tiempos y con los estandares de calidad establecidos. Estoy comprometido a mejorar mis procesos de organizacion y gestion del tiempo, y estoy dispuesto a realizar las correcciones o mejoras que sean necesarias segun las indicaciones del instructor para garantizar los aprendizajes y cumplir con los objetivos de formacion.
